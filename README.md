@@ -1,23 +1,35 @@
-# Leap MCP client for Node.js and JavaScript
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-mcp-quote-lab/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/leap-mcp-quote-lab/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-mcp-quote-lab/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/leap-mcp-quote-lab/main/artwork/desktop.webp" width="100%" alt="Compare prices. Two models, one MCP client. FLUX.2 Pro and FLUX.2 Max.">
+</picture>
 
-Compare FLUX.2 Pro and Max prices with a read-only Model Context Protocol client. Inspect both quote requests and their results in the browser.
+# Compare FLUX prices with a Node.js MCP client
 
-[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [Leap docs](https://www.tryleap.ai/docs/mcp/overview?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
+Send the same prompt to FLUX.2 Pro and Max through Leap Media MCP. Inspect both quotes without generating images or spending credit. [Use live quotes](#connect-to-leap).
 
-## Try the local demo
+[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [Leap docs](https://www.tryleap.ai/docs/mcp/tools?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
 
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/leap-mcp-quote-lab.git
-cd leap-mcp-quote-lab
-npm test
-npm start
+cd leap-mcp-quote-lab && npm start
 ```
 
-Open [http://127.0.0.1:4313](http://127.0.0.1:4313). Change the image count and select **Compare prices**. The demo uses fixed sample prices. Expand either model to inspect its JSON.
+Open [http://127.0.0.1:4313](http://127.0.0.1:4313). The demo uses fixed sample prices.
+
+Choose **2** under Images. Select **Compare prices**, then expand Pro and Max to compare the arguments and result summaries. Change the image count to four and compare again.
+
+<details>
+<summary>See the local demo and run its tests</summary>
 
 ![Two sample FLUX prices with the Pro quote request expanded](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Compare the cost of a batch
 
@@ -83,6 +95,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE)
