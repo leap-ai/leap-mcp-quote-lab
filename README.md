@@ -1,14 +1,12 @@
 # Leap MCP client for Node.js and JavaScript
 
-Compare FLUX.2 Pro and Max prices with a read-only Model Context Protocol client. Inspect a tool call in the browser.
+Compare FLUX.2 Pro and Max prices with a read-only Model Context Protocol client. Inspect both quote requests and their results in the browser.
 
-[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
-
-![Local demo of Leap MCP client for Node.js and JavaScript](preview.png)
+[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [Leap docs](https://www.tryleap.ai/docs/mcp/overview?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
 
 ## Try the local demo
 
-Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
+Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
 
 ```sh
 git clone https://github.com/leap-ai/leap-mcp-quote-lab.git
@@ -17,7 +15,40 @@ npm test
 npm start
 ```
 
-Open [http://127.0.0.1:4313](http://127.0.0.1:4313). Change the image count and select **Compare prices**. The demo uses fixed sample prices. Expand the tool call to inspect the JSON.
+Open [http://127.0.0.1:4313](http://127.0.0.1:4313). Change the image count and select **Compare prices**. The demo uses fixed sample prices. Expand either model to inspect its JSON.
+
+![Two sample FLUX prices with the Pro quote request expanded](preview.png)
+
+## Compare the cost of a batch
+
+The client sends the same input to Pro and Max. Compare the two totals before choosing a model. To test a larger batch, change `n` to 4 in both calls.
+
+After the [MCP handshake](https://www.tryleap.ai/docs/mcp/connect?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs), send these `tools/call` parameters to `https://app.tryleap.ai/api/mcp`. Read `structuredContent.cost_usd` from the result. Repeat with `black-forest-labs/flux-2-pro`.
+
+```json
+{
+  "name": "quote",
+  "arguments": {
+    "model": "black-forest-labs/flux-2-max",
+    "input": {
+      "prompt": "Layered paper islands in a cobalt sea",
+      "aspect_ratio": "3:2",
+      "n": 2
+    }
+  }
+}
+```
+
+Check the current `aspect_ratio` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+
+```sh
+node --input-type=module <<'JS'
+const response = await fetch("https://api.tryleap.ai/v1/public/models/black-forest-labs/flux-2-max")
+if (!response.ok) throw Error("Model lookup failed " + response.status)
+const model = await response.json()
+console.log(model.id, model.status, model.input_schema.properties.aspect_ratio)
+JS
+```
 
 ## Connect to Leap
 
@@ -34,11 +65,11 @@ Select **Compare prices** to send the prompt to Leap. The client requests quotes
 [client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
-1. The server connects to [Leap Media MCP](https://www.tryleap.ai/docs/mcp/connect) over Streamable HTTP. It uses a [read-only API key](https://www.tryleap.ai/docs/mcp/authentication).
+1. The server connects to [Leap Media MCP](https://www.tryleap.ai/docs/mcp/connect?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) over Streamable HTTP. It uses a [read-only API key](https://www.tryleap.ai/docs/mcp/authentication?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
 2. It sends `initialize` and `notifications/initialized` for protocol version `2025-06-18`. This small client targets Leap's stateless endpoint.
-3. For each model it calls [get_model](https://www.tryleap.ai/docs/mcp/tools) to check availability and aspect ratio.
+3. For each model it calls [get_model](https://www.tryleap.ai/docs/mcp/tools?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) to check availability and aspect ratio.
 4. It calls `quote` with the same prompt, shape and image count. The server reads `structuredContent` from JSON or server-sent events.
-5. The chart compares the totals in US dollars. The browser displays the first tool call without any headers.
+5. The chart compares the totals in US dollars. The browser displays the parameters and a result summary for each quote without any headers.
 
 The server chooses both tool names. Do not add an endpoint that forwards arbitrary tool calls from the browser.
 
@@ -50,7 +81,7 @@ Add sign-in, per-user access checks, rate limits and a budget before you expose 
 
 For a 401, check the key on the server. For a 403, check its scopes.
 
-For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
 
 The Leap mark identifies the API provider. Replace it with your own branding for your project.
 

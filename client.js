@@ -15,6 +15,7 @@ const message = (text) => ($("status").textContent = text);
 let live;
 form.oninput = () => {
   $("results").hidden = true;
+  $("label").textContent = "Compare two models";
   message("Compare again to update the quotes.");
 };
 form.onsubmit = async (event) => {
@@ -33,12 +34,19 @@ form.onsubmit = async (event) => {
       $("bar" + i).value =
         Number(row.cost) /
         Math.max(...rows.map((row) => Number(row.cost)), 0.000001);
+      $("details" + i).textContent = JSON.stringify(
+        {
+          method: "tools/call",
+          params: { name: "quote", arguments: { model: row.model, input } },
+          [live ? "resultSummary" : "demoResult"]: {
+            model: row.model,
+            cost_usd: row.cost,
+          },
+        },
+        null,
+        2,
+      );
     }
-    $("details").textContent = JSON.stringify(
-      { name: "quote", arguments: { model: rows[0].model, input } },
-      null,
-      2,
-    );
     $("results").hidden = false;
     $("label").textContent =
       (live ? "Leap quotes" : "Sample prices") +
