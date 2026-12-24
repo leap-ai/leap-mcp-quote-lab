@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare image prices · Leap examples</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M2 6 12 0v5L7 8v9l5 3v4L2 18zm20 12-8 5v-5l3-2V7l-3-2V0l8 6z"
+          />
+        </svg>
+        Leap <span>/</span> Examples</strong
+      >
+      <a
+        href="https://www.tryleap.ai/docs/mcp/tools"
+        target="_blank"
+        rel="noreferrer"
+        >MCP tools ↗</a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <div class="meta">Read-only client / Leap Media MCP</div>
+        <h1>Compare image prices</h1>
+        <p>
+          Compare the cost of the same prompt on two FLUX models. No images or
+          charges.
+        </p>
+      </div>
+      <div class="grid">
+        <form>
+          <fieldset disabled>
+            <div class="row">
+              <b>Quote lab</b><small id="mode">Connecting</small>
+            </div>
+
+            <label for="prompt">Image prompt</label>
+            <textarea id="prompt" required maxlength="4000" rows="4">
+A tiny paper lighthouse on a folded map, soft window light, overhead view.</textarea>
+            <div class="options">
+              <div>
+                <label for="ratio">Aspect ratio</label
+                ><select id="ratio">
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                </select>
+              </div>
+              <div>
+                <label for="count">Images</label
+                ><select id="count">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                </select>
+              </div>
+            </div>
+            <button id="go">Compare prices</button>
+          </fieldset>
+          <p id="notice"></p>
+          <div role="status" id="status"></div>
+          <button type="button" id="reset" hidden>Reset</button>
+        </form>
+        <section aria-label="Result">
+          <div class="meta" id="label">Compare two models</div>
+          <div id="results" hidden>
+            <div class="row">FLUX.2 Pro <b id="cost0"></b></div>
+            <progress
+              id="bar0"
+              aria-label="Pro relative price"
+              max="1"
+            ></progress>
+            <div class="row">FLUX.2 Max <b id="cost1"></b></div>
+            <progress
+              id="bar1"
+              aria-label="Max relative price"
+              max="1"
+            ></progress>
+            <details open>
+              <summary>MCP tool call for Pro</summary>
+              <pre id="details"></pre>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://app.tryleap.ai/go/api?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=leap_examples&amp;utm_content=leap-mcp-quote-lab_app"
+        target="_blank"
+        rel="noreferrer"
+        >Get an API key ↗</a
+      ><span>Node.js / JavaScript</span>
+    </footer>
+  </body>
+</html>
