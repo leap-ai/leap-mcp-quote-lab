@@ -9,9 +9,11 @@
 
 Send the same prompt to FLUX.2 Pro and Max through Leap Media MCP. Inspect both quotes without generating images or spending credit. [Use live quotes](#connect-to-leap).
 
-[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [Leap docs](https://www.tryleap.ai/docs/mcp/tools?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
+[Use this template](https://github.com/leap-ai/leap-mcp-quote-lab/generate) · [MCP quote reference](https://www.tryleap.ai/docs/mcp/tools?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs#quote) · [Leap for developers](https://www.tryleap.ai/developers?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_product) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_readme)
 
-**Local demo** · Node.js 22.13 or newer · No key or package install
+**Try the sample without an API key.** The app compares two saved prices. The demo runs on Node.js 22.13 or later with no packages to install.
+
+[Connect a server key](#connect-to-leap) for live quotes. This client only checks prices and model details. It spends no credit.
 
 ```sh
 git clone https://github.com/leap-ai/leap-mcp-quote-lab.git
@@ -98,3 +100,5 @@ For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/e
 The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE)
+
+[FLUX.2 Pro](https://www.tryleap.ai/models/black-forest-labs/flux-2-pro) and [FLUX.2 Max](https://www.tryleap.ai/models/black-forest-labs/flux-2-max) · [All eight GitHub examples](https://www.tryleap.ai/docs/examples/github?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_examples)
