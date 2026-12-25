@@ -65,7 +65,7 @@ JS
 ## Connect to Leap
 
 1. Stop the local server.
-2. [Create a workspace key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_setup) with `generations:read` only.
+2. [Create a workspace key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_setup) for this example. New keys can read data and start paid runs. Keep the key on the server.
 3. Copy [`.env.example`](.env.example) to `.env` in this directory.
 4. Set `LEAP_API_KEY` in that file. Set `LEAP_LIVE=1` to enable live mode.
 5. Run `npm start` again. Reload the page and check for **Live**.
@@ -77,7 +77,7 @@ Select **Compare prices** to send the prompt to Leap. The client requests quotes
 [client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
-1. The server connects to [Leap Media MCP](https://www.tryleap.ai/docs/mcp/connect?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) over Streamable HTTP. It uses a [read-only API key](https://www.tryleap.ai/docs/mcp/authentication?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
+1. The server connects to [Leap Media MCP](https://www.tryleap.ai/docs/mcp/connect?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) over Streamable HTTP. It uses a [workspace API key](https://www.tryleap.ai/docs/mcp/authentication?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
 2. It sends `initialize` and `notifications/initialized` for protocol version `2025-06-18`. This small client targets Leap's stateless endpoint.
 3. For each model it calls [get_model](https://www.tryleap.ai/docs/mcp/tools?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs) to check availability and aspect ratio.
 4. It calls `quote` with the same prompt, shape and image count. The server reads `structuredContent` from JSON or server-sent events.
@@ -91,7 +91,7 @@ Keep this example on a trusted computer. Anyone with local access can use the se
 Keep the key out of browser code, screenshots, logs and Git.
 Add sign-in, per-user access checks, rate limits and a budget before you expose the server to other users.
 
-For a 401, check the key on the server. For a 403, check its scopes.
+For a 401, check the key on the server. For a 403, check the workspace permissions.
 
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-mcp-quote-lab_docs).
 
